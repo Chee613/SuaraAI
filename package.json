@@ -9,7 +9,9 @@
     "prebuild": "node scripts/copy-assets.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.api.json"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.api.json",
+    "build:server": "esbuild api/health.ts api/translate.ts api/tts.ts api/avatar/restructure.ts --bundle --platform=node --format=esm --target=node22 --outbase=api --outdir=server-dist/api",
+    "start": "node server.mjs"
   },
   "dependencies": {
     "@litertjs/core": "^2.6.0",
@@ -25,6 +27,7 @@
     "@types/react-dom": "^18.3.1",
     "@types/three": "^0.185.4",
     "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "^0.21.5",
     "typescript": "^5.6.3",
     "vite": "^5.4.11"
   },

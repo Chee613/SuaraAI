@@ -1,0 +1,11 @@
+node_modules
+dist
+server-dist
+public/wasm
+public/litert
+.git
+.vercel
+.env
+.env.*
+!.env.example
+SUBMISSION.md

@@ -9,3 +9,4 @@ dist/
 # copied from node_modules at build time
 public/wasm/
 public/litert/
+server-dist/
