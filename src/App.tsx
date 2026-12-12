@@ -240,6 +240,7 @@ export default function App() {
           */}
           <header className="brand">
             <span className="brand__name">
+              <img className="brand__logo" src={`${import.meta.env.BASE_URL}icon-192.png`} alt="" />
               Suara<em>AI</em>
             </span>
             <span className="brand__status">

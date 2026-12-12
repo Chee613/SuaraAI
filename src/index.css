@@ -1444,6 +1444,13 @@ body {
   color: var(--white);
 }
 
+.brand__logo {
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  vertical-align: -6px;
+}
+
 .brand__name em {
   font-style: normal;
   color: var(--translation);
