@@ -6,7 +6,7 @@
 
 <p align="center">
   A two-way Malaysian Sign Language interpreter in the browser<br />
-  <a href="https://devfest-georgetown-suaraai.vercel.app"><strong>Open the live app →</strong></a>
+  <a href="https://suaraai-604535116312.asia-southeast1.run.app"><strong>Open the live app →</strong></a>
 </p>
 
 **SuaraAI** lets a Deaf person sign in **Bahasa Isyarat Malaysia (BIM)** and be heard in
@@ -18,7 +18,7 @@ for Malaysia.
 
 ## Try it
 
-1. Open **https://devfest-georgetown-suaraai.vercel.app** on a laptop or phone and allow the camera.
+1. Open **https://suaraai-604535116312.asia-southeast1.run.app** on a laptop or phone and allow the camera.
 2. **Sign → Voice:** sign BIM words in front of the camera (for example *POLIS · ANAK · HILANG*) and
    pause for 2 seconds. No signer to hand? Tap **Balai polis** or **Klinik** to play a scripted scene.
 3. **Text → Sign:** open the second tab, type a sentence in BM, English, 中文 or தமிழ், or tap a
