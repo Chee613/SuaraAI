@@ -242,18 +242,18 @@ export default function App() {
             <span className="brand__name">
               Suara<em>AI</em>
             </span>
-            <span className="brand__pills">
+            <span className="brand__status">
               <span
-                className={`pill ${pipeline.connection === 'open' ? 'pill--on' : 'pill--off'}`}
-                title="The BIM sign model runs on this device with LiteRT.js"
+                className={`dot ${pipeline.connection === 'open' ? 'dot--on' : 'dot--off'}`}
+                title={pipeline.connection === 'open' ? 'Sign model ready (on this device)' : 'Loading sign model…'}
               >
-                {pipeline.connection === 'open' ? 'BIM model on-device' : 'Loading BIM model…'}
+                Model
               </span>
               <span
-                className={`pill ${geminiOn ? 'pill--on' : 'pill--off'}`}
-                title={geminiOn ? 'Gemini translation and voice are live' : 'Gemini key not set: raw glosses and browser voice are used'}
+                className={`dot ${geminiOn ? 'dot--on' : 'dot--off'}`}
+                title={geminiOn ? 'Gemini is live' : 'Gemini unavailable: offline fallback in use'}
               >
-                {geminiOn ? 'Gemini live' : geminiFailed ? 'Gemini unavailable' : 'Gemini offline'}
+                Gemini
               </span>
             </span>
           </header>

@@ -39,8 +39,8 @@ export interface SignGrammarResult {
 export const DEMO_PHRASES: Array<{ label: string; sentence: string }> = [
   { label: 'Hospital', sentence: 'Kenapa awak datang ke hospital hari ini?' },
   { label: 'Kaunter', sentence: 'Encik, saya boleh tolong apa?' },
-  { label: 'Klinik', sentence: 'Is your child sick?' },
-  { label: '警察', sentence: '你的孩子不见了吗？' },
+  { label: 'Klinik (EN)', sentence: 'Is your child sick?' },
+  { label: '警察 (中文)', sentence: '你的孩子不见了吗？' },
 ]
 
 const PHRASEBOOK: Array<{ match: (s: string) => boolean; tokens: string[]; display: string[]; reasoning: string }> = [

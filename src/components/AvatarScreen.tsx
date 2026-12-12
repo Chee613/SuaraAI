@@ -211,15 +211,12 @@ export function AvatarScreen({ language = LANGUAGES.MALAY, onLanguageChange }: A
             {isReasoning ? (
               <div className="avatar__reasoning-loading">
                 <div className="avatar__spinner" />
-                <span>Gemini is rewriting this into BIM grammar…</span>
+                <span>Converting to BIM…</span>
               </div>
             ) : (
               <>
                 <div className="avatar__reasoning-header">
-                  <div className="avatar__reasoning-header-left">
-                    <span className="avatar__reasoning-title">BIM Final Sign Sequence</span>
-                    <span className="avatar__final-badge">Final Sign</span>
-                  </div>
+                  <span className="avatar__reasoning-title">BIM signs</span>
                   {activeModel && <span className="avatar__reasoning-model">{activeModel}</span>}
                 </div>
 
@@ -232,10 +229,6 @@ export function AvatarScreen({ language = LANGUAGES.MALAY, onLanguageChange }: A
                     </span>
                   ))}
                 </div>
-
-                {grammarData?.reasoning && (
-                  <p className="avatar__reasoning-text">{grammarData.reasoning}</p>
-                )}
 
                 {/* Collapsible Accordion Toggle */}
                 {grammarData?.candidates && grammarData.candidates.length > 0 && (
@@ -326,7 +319,7 @@ export function AvatarScreen({ language = LANGUAGES.MALAY, onLanguageChange }: A
                   void play(d.sentence)
                 }}
               >
-                {d.sentence}
+                {d.label}
               </button>
             ))}
           </div>
@@ -380,12 +373,12 @@ export function AvatarScreen({ language = LANGUAGES.MALAY, onLanguageChange }: A
             onChange={(e) => setInput(e.target.value)}
             placeholder={
               language.code === 'ENGLISH'
-                ? 'Type text or sentence'
+                ? 'Type a sentence'
                 : language.code === 'MANDARIN'
-                ? '输入文字或句子'
+                ? '输入句子'
                 : language.code === 'TAMIL'
-                ? 'உரை அல்லது வாக்கியத்தை தட்டச்சு செய்க'
-                : 'Taip teks atau ayat'
+                ? 'வாக்கியம் தட்டச்சு செய்க'
+                : 'Taip ayat'
             }
             list="avatar-vocabulary"
             enterKeyHint="go"

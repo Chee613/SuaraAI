@@ -1435,17 +1435,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-  font-size: 13px;
-  color: var(--text-secondary);
+  margin-bottom: 4px;
 }
 
 .brand__name {
   font-weight: 700;
   font-size: 16px;
   color: var(--white);
-  letter-spacing: 0.2px;
 }
 
 .brand__name em {
@@ -1453,81 +1449,69 @@ body {
   color: var(--translation);
 }
 
-.brand__pills {
+.brand__status {
   display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-.pill {
-  border: 1px solid var(--divider);
-  border-radius: 999px;
-  padding: 2px 8px;
+  gap: 12px;
   font-size: 11px;
-  white-space: nowrap;
+  color: var(--text-secondary);
 }
 
-.pill--on {
-  border-color: rgb(76 175 80 / 0.6);
-  color: #8bd48e;
+.dot::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 50%;
+  vertical-align: 1px;
 }
 
-.pill--off {
-  border-color: rgb(255 152 0 / 0.6);
-  color: #ffc069;
+.dot--on::before {
+  background: var(--confident);
+}
+
+.dot--off::before {
+  background: var(--unsure);
 }
 
 .demo {
-  margin-top: 10px;
-}
-
-.demo__hint {
-  margin: 0 0 6px;
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-
-.demo__row {
   display: flex;
+  justify-content: center;
   gap: 8px;
-  flex-wrap: wrap;
+  margin-top: 12px;
 }
 
 .demo__btn {
-  flex: 1 1 140px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 8px 12px;
-  border-radius: var(--r-card);
-  border: 1px solid rgb(33 150 243 / 0.5);
-  background: rgb(33 150 243 / 0.12);
-  color: var(--white);
-  cursor: pointer;
-  text-align: left;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--divider);
+  background: transparent;
+  color: var(--text-secondary);
   font: inherit;
+  font-size: 13px;
+  cursor: pointer;
 }
 
 .demo__btn:hover {
-  background: rgb(33 150 243 / 0.22);
+  border-color: var(--accent);
+  color: var(--white);
 }
 
-.demo__btn strong {
-  font-size: 14px;
-}
-
-.demo__btn span {
-  font-size: 11px;
-  color: var(--text-secondary);
-}
-
-.avatar__reasoning-text {
-  margin: 6px 0 0;
+.debate__status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 0;
   font-size: 12px;
-  line-height: 1.4;
   color: var(--text-secondary);
+}
+
+.debate__summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-secondary);
+  list-style-position: inside;
 }
 
 .avatar__demo-row {
@@ -1540,11 +1524,7 @@ body {
 
 .avatar__demo-chip {
   flex: none;
-  max-width: 260px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding: 6px 12px;
+  padding: 5px 12px;
   border-radius: 999px;
   border: 1px solid var(--divider);
   background: rgb(0 0 0 / 0.55);

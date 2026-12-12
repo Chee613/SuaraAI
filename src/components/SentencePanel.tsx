@@ -70,19 +70,21 @@ export function SentencePanel({
 
       <div className="card">
         <p className={`card__glosses${sentence ? '' : ' card__glosses--empty'}`}>
-          {sentence || 'Waiting for BIM signs…'}
+          {sentence || 'Waiting for signs…'}
         </p>
         {!sentence && !isTranslating && onDemo && (
           <div className="demo">
-            <p className="demo__hint">No camera or signer handy? Try a scripted scene:</p>
-            <div className="demo__row">
-              {DEMO_SCENARIOS.map((d) => (
-                <button key={d.id} type="button" className="demo__btn" onClick={() => onDemo(d)}>
-                  <strong>{d.title}</strong>
-                  <span>{d.subtitle}</span>
-                </button>
-              ))}
-            </div>
+            {DEMO_SCENARIOS.map((d) => (
+              <button
+                key={d.id}
+                type="button"
+                className="demo__btn"
+                title={d.words.join(' · ')}
+                onClick={() => onDemo(d)}
+              >
+                Demo: {d.title}
+              </button>
+            ))}
           </div>
         )}
         {secondarySentence && <p className="card__glosses-secondary">{secondarySentence}</p>}
