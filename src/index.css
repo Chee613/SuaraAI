@@ -1444,6 +1444,17 @@ body {
   color: var(--white);
 }
 
+.nav__logo {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+/* The logo is blue itself, so its active pill is neutral rather than blue. */
+.nav__item--active .nav__indicator:has(.nav__logo) {
+  background: rgb(255 255 255 / 0.16);
+}
+
 .brand__logo {
   width: 24px;
   height: 24px;
