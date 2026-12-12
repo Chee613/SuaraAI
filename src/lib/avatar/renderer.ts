@@ -99,6 +99,8 @@ export class AvatarRenderer {
   private skin: THREE.Material
   private body: THREE.Material
   private eyeMat: THREE.Material
+  private logoGeo: THREE.CylinderGeometry | null = null
+  private logoMat: THREE.MeshLambertMaterial | null = null
 
   // Body parts, allocated once.
   private head!: THREE.Mesh
@@ -149,6 +151,7 @@ export class AvatarRenderer {
 
     this.buildFloor()
     this.buildBody()
+    this.buildShirtLogo()
     this.buildHands()
     this.resize()
   }
@@ -183,6 +186,32 @@ export class AvatarRenderer {
     this.forearmR = this.mesh(this.cylinderGeo, this.skin)
     this.wristL = this.mesh(this.sphereGeo, this.skin)
     this.wristR = this.mesh(this.sphereGeo, this.skin)
+  }
+
+  /**
+   * The SuaraAI logo printed on the chest: a thin curved patch that hugs the
+   * front of the torso cylinder (theta 0 faces +z, the way the avatar looks).
+   * The torso never moves, so the patch is placed once.
+   */
+  private buildShirtLogo(): void {
+    const height = 0.13
+    const radius = R.torso * 1.006
+    const arc = height / radius
+    this.logoGeo = new THREE.CylinderGeometry(radius, radius, height, 24, 1, true, -arc / 2, arc)
+
+    const texture = new THREE.TextureLoader().load(`${import.meta.env.BASE_URL}icon-192.png`)
+    texture.colorSpace = THREE.SRGBColorSpace
+    texture.anisotropy = 4
+    this.logoMat = new THREE.MeshLambertMaterial({
+      map: texture,
+      transparent: true,
+      alphaTest: 0.05,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+    })
+
+    const patch = this.mesh(this.logoGeo, this.logoMat)
+    patch.position.set(0, 0.99, 0)
   }
 
   private buildHands(): void {
@@ -299,6 +328,9 @@ export class AvatarRenderer {
     this.skin.dispose()
     this.body.dispose()
     this.eyeMat.dispose()
+    this.logoGeo?.dispose()
+    this.logoMat?.map?.dispose()
+    this.logoMat?.dispose()
     this.renderer.dispose()
   }
 }

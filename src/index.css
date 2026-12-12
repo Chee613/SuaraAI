@@ -1450,8 +1450,9 @@ body {
   height: 26px;
 }
 
-/* The logo is blue itself, so its active pill is neutral rather than blue. */
-.nav__item--active .nav__indicator:has(.nav__logo) {
+/* Both tab icons are coloured themselves, so their active pill is neutral. */
+.nav__item--active .nav__indicator:has(.nav__logo),
+.nav__item--active .nav__indicator:has(.nav__meet) {
   background: rgb(255 255 255 / 0.16);
 }
 
